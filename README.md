@@ -25,7 +25,7 @@ The appearance panel defaults to the side. Move the appearance panel by its titl
 
 ## Low power mode
 
-**Low power mode** combines lighter drawing effects with smaller navigation work budgets and slower updates. The live route uses a reusable destination field, updates the nearby bend as you move, and animates close route changes after collision checks. Navigation pauses behind game menus and releases its resources when all guides are off or you leave.
+**Low power mode** combines lighter drawing effects with smaller navigation work budgets and slower updates. The live route uses a reusable destination field, updates the nearby bend as you move, and animates close route changes after collision checks. Navigation pauses behind game menus and releases its resources when all guides are off or you leave. On phones it is switched on once at the first start; you can turn it off in MODS.
 <!-- /drh:show -->
 
 ## In-game previews
@@ -45,7 +45,7 @@ The appearance panel defaults to the side. Move the appearance panel by its titl
 
 Use **DRH Launcher** to install Gate Compass when available in its mod catalogue, or download the ZIP from the [latest release](https://github.com/Drandoxy/DRH-Mod-Gate-Compass/releases/latest) and install it through the launcher.
 
-Requires **Dungeon Rampage Haxe 18** and **Mod API 1.4 or later**, including API 1.5. Release history is available on the [Releases page](https://github.com/Drandoxy/DRH-Mod-Gate-Compass/releases).
+Requires **Dungeon Rampage Haxe 18 to 21** and **Mod API 1.4 or later**, including API 1.5. Release history is available on the [Releases page](https://github.com/Drandoxy/DRH-Mod-Gate-Compass/releases).
 
 The live guide reuses a destination field. Normal steering updates at about 10 Hz, with earlier updates at corners, room changes and large jumps. Line animation stays independent of the navigation clock.
 
@@ -63,4 +63,9 @@ The live guide reuses a destination field. Normal steering updates at about 10 H
 
 - The appearance button in MODS is labeled **Open**, so the label is no longer cut off; the row title still says what it opens.
 - Errors while reading or saving the compass's own files, or loading the arrow image, are now written to the game log instead of being ignored. A missing file on first use is still normal and not reported.
+
+## Changes since 0.3.10
+
+- On phones (the Android port), Low power mode is switched on once at the first start, also where it was saved off before. The full route rebuilds its path and line every few frames while you walk, which made phones pause for memory clean-up every few seconds. You can turn it off again in MODS.
+- Works on DRH 18 to 21.
 

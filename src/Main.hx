@@ -65,7 +65,9 @@ class Main extends Mod {
 	override public function init(context:Context):Void {
 		ctx = context;
 		preferences = new CompassPreferences(context.data, function(message) context.log(message));
-		var lowPower = preferences.flag("lowPower", false);
+		// Phones start in low power mode: the full route head is rebuilt every few frames while walking, which
+		// costs a phone a garbage collection pause every few seconds. A saved choice still wins.
+		var lowPower = preferences.flag("lowPower", Sys.getEnv("ANDROID_ROOT") != null);
 		var legacyEffects = preferences.flag("reducedEffects", false);
 		if (legacyEffects.value) {
 			lowPower.value = true;
@@ -81,6 +83,9 @@ class Main extends Mod {
 			lowPower
 		];
 		var keys = ["show2D", "show3D", "showPathfinder", "smoothCompass", "lowPower"];
+		// Once per install, phones switch low power mode on, also where the off value was saved before.
+		var phoneLowPower = preferences.flag("phoneLowPowerV1", false);
+		var phone = Sys.getEnv("ANDROID_ROOT") != null;
 		var titles = [
 			"Enable 2D Compass",
 			"Enable 3D Compass",
@@ -97,12 +102,18 @@ class Main extends Mod {
 				native.value = local.value;
 			else
 				local.value = native.value;
+			if (i == 4 && phone && !phoneLowPower.value) {
+				native.value = true;
+				local.value = true;
+			}
 			appearanceSubscriptions.push(native.onChange(function(value) {
 				local.value = value;
 				preferences.flush();
 			}));
 		}
 		preferences.flag("nativeSwitchesV1", false).value = true;
+		if (phone)
+			phoneLowPower.value = true;
 		preferences.flush();
 		appearanceSubscriptions.push(context.settings.button("openCompassSettings", "Adjust appearance", "Open").onPress(openTools));
 		appearanceSubscriptions.push(context.keys.action("openCompassPanel", "Adjust compass appearance", "Open the live appearance sliders.", Keyboard.G,
