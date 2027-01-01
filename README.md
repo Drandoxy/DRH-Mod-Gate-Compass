@@ -67,5 +67,5 @@ The live guide reuses a destination field. Normal steering updates at about 10 H
 ## Changes since 0.3.10
 
 - On phones (the Android port), Low power mode is switched on once at the first start, also where it was saved off before. The full route rebuilds its path and line every few frames while you walk, which made phones pause for memory clean-up every few seconds. You can turn it off again in MODS.
-- Works on DRH 18 to 21.
+- Works on DRH 18 to 22.
 
